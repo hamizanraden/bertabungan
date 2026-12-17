@@ -26,3 +26,16 @@ Gunakan `flutter build apk --debug` untuk membuat APK uji. APK ini memakai penan
 Automasi MVP hanya memproses notifikasi GoPay Android. Bank dan e-wallet lain bisa dicatat manual. Format notifikasi dan keberlangsungan layanan saat aplikasi ditutup bergantung pada perangkat dan versi GoPay. Verifikasi di perangkat dengan melakukan satu pembayaran dan satu top up setelah meninggalkan layar aplikasi, lalu periksa nominal dan jumlah catatannya saat membuka kembali Bertabungan. Raw notifikasi tidak disimpan di buku transaksi.
 
 Plugin notifikasi berbasis `flutter_notification_listener_plus` 1.4.0. Salinan lokal menyaring paket asal sebelum membaca isi notifikasi dan menghapus log payload upstream. Lihat [catatan upstream](third_party/notification_listener/UPSTREAM.md).
+
+## Distribusi APK di luar Google Play
+
+Gunakan kunci rilis milik pengembang. Simpan keystore di luar repositori dan cadangkan secara aman untuk pembaruan. Buat berkas lokal `android/key.properties` dengan empat properti berikut. Gunakan jalur absolut ke keystore atau jalur relatif terhadap folder `android/`.
+
+```properties
+storeFile=/path/to/bertabungan.jks
+storePassword=<kata sandi keystore>
+keyAlias=<alias kunci>
+keyPassword=<kata sandi kunci>
+```
+
+Jalankan `flutter build apk --release --target-platform android-arm64`. Periksa sertifikat dengan `apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk`. Untuk distribusi terverifikasi, selesaikan [verifikasi pengembang Android](https://developer.android.com/developer-verification) dan daftarkan paket `id.bertabungan.bertabungan` dengan sertifikat rilis sesuai petunjuk konsol. APK uji v0.1.0 di GitHub memakai sertifikat debug. Android memerlukan tanda tangan yang kompatibel untuk memperbarui instalasi yang sudah ada.
