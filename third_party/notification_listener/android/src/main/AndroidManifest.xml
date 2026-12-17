@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.akhilg.flutter_notification_listener_plus">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Android 13 (API 33): runtime notification permission -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 14 (API 34): required for foreground services using a special-use type -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+</manifest>
