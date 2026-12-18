@@ -285,14 +285,14 @@ class _DashboardState extends State<Dashboard> with WidgetsBindingObserver {
   Widget panel({
     required Widget child,
     EdgeInsets padding = const EdgeInsets.all(16),
-  }) => Container(
-    padding: padding,
-    decoration: BoxDecoration(
-      color: Colors.white,
-      border: Border.all(color: line),
+  }) => Material(
+    color: Colors.white,
+    clipBehavior: Clip.antiAlias,
+    shape: RoundedRectangleBorder(
+      side: const BorderSide(color: line),
       borderRadius: BorderRadius.circular(20),
     ),
-    child: child,
+    child: Padding(padding: padding, child: child),
   );
 
   Widget heading(String title, {Widget? action}) => Row(
