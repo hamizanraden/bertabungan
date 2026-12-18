@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Bertabungan (Windows)",
+      "type": "dart",
+      "request": "launch",
+      "deviceId": "windows",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "Bertabungan (perangkat terpilih)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart"
+    }
+  ]
+}

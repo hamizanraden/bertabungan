@@ -1,11 +1,14 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_notification_listener_plus/flutter_notification_listener_plus.dart';
+import 'package:path/path.dart' as path;
 import 'package:permission_handler/permission_handler.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'editor.dart';
 import 'gopay.dart';
@@ -17,8 +20,17 @@ const muted = Color(0xFF655E77);
 const surface = Color(0xFFF8F6FC);
 const line = Color(0xFFE9E3F1);
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (Platform.isWindows) {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    final directory = Directory(
+      path.join(Platform.environment['LOCALAPPDATA']!, 'Bertabungan'),
+    );
+    await directory.create(recursive: true);
+    await databaseFactory.setDatabasesPath(directory.path);
+  }
   runApp(const Bertabungan());
 }
 

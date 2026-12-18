@@ -37,6 +37,12 @@ void main() {
     expect(find.text('Rekening utama'), findsOneWidget);
     expect(find.text('Rp250.000'), findsNWidgets(2));
     expect(find.text('Catat transaksi'), findsOneWidget);
+    await tester.binding.setSurfaceSize(const Size(540, 680));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Catat transaksi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pengeluaran'), findsOneWidget);
+    expect(find.text('Top up'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

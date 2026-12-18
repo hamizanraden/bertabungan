@@ -1,8 +1,14 @@
 # Bertabungan
 
-Aplikasi Android untuk mencatat saldo berbagai sumber dana dan transaksi dalam rupiah. Data disimpan di SQLite pada perangkat. Aplikasi tidak memerlukan akun atau server.
+Aplikasi Android dan Windows untuk mencatat saldo berbagai sumber dana dan transaksi dalam rupiah. Data disimpan di SQLite pada perangkat. Aplikasi tidak memerlukan akun atau server.
 
-## Jalankan
+## Uji di Windows dari VS Code
+
+Pasang ekstensi Flutter di VS Code dan komponen **Desktop development with C++** lewat Visual Studio Installer. Jalankan `flutter doctor -v` untuk memeriksa dukungan Windows. Aktifkan Developer Mode Windows jika Flutter meminta dukungan symlink.
+
+Dari folder yang memuat `pubspec.yaml`, jalankan `flutter pub get`, lalu `flutter run -d windows`. Di VS Code kamu juga bisa memilih **Bertabungan (Windows)** dari Run and Debug lalu menekan F5. Saldo dan transaksi manual tersimpan di `%LOCALAPPDATA%\Bertabungan`. Automasi GoPay hanya tersedia di Android.
+
+## Jalankan di Android
 
 Gunakan Flutter 3.38.5 atau yang lebih baru, Android SDK 36, dan JDK 17 atau 21. Tes SQLite di Linux memerlukan pustaka pengembangan SQLite (misalnya `libsqlite3-dev` di Debian atau Ubuntu). Hubungkan perangkat Android melalui USB debugging, lalu jalankan dari direktori repo.
 
